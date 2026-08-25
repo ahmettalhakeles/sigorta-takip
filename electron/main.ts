@@ -1,11 +1,8 @@
 import { app, BrowserWindow, dialog, ipcMain } from 'electron';
 import path from 'node:path';
-import { createRequire } from 'node:module';
+import Database from 'better-sqlite3';
 import type BetterSqlite3 from 'better-sqlite3';
 
-const Database = (app.isPackaged
-  ? createRequire(path.join(process.resourcesPath, 'better-sqlite3/package.json'))('better-sqlite3')
-  : require('better-sqlite3')) as typeof BetterSqlite3;
 
 type Policy = { id: number; customerName: string; phone: string; company: string; type: string; policyNumber: string; startDate: string; endDate: string; warningDays: number; premiumCents: number; status: string; acknowledgedAt: string | null };
 

@@ -1,18 +1,21 @@
 module.exports = {
   packagerConfig: {
-    asar: true,
-    extraResource: [
-      'node_modules/better-sqlite3',
-      'node_modules/bindings',
-      'node_modules/file-uri-to-path'
-    ],
+    asar: {
+      unpack: '**/node_modules/better-sqlite3/build/Release/*.node'
+    },
     ignore: (file) => {
       if (!file) return false;
+      if (file === '/node_modules') return false;
+      if (file.startsWith('/node_modules/')) {
+        const allowed = [
+          '/node_modules/better-sqlite3',
+          '/node_modules/bindings',
+          '/node_modules/file-uri-to-path'
+        ];
+        return !allowed.some(prefix => file === prefix || file.startsWith(prefix + '/'));
+      }
       return !(
         file.startsWith('/.vite') ||
-        file.startsWith('/node_modules/better-sqlite3') ||
-        file.startsWith('/node_modules/bindings') ||
-        file.startsWith('/node_modules/file-uri-to-path') ||
         file === '/package.json'
       );
     }
